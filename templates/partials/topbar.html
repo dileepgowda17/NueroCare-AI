@@ -1,0 +1,149 @@
+<header class="topbar">
+  <button class="icon-btn d-lg-none" data-sidebar-toggle type="button">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <form class="search-shell" action="{{ url_for('main.global_search') }}" method="get">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+      class="form-control"
+      type="search"
+      name="q"
+      placeholder="Search patients, doctors, predictions..."
+      value="{{ request.args.get('q','') }}"
+    >
+  </form>
+
+  <div class="ms-auto d-flex align-items-center gap-2">
+
+    <!-- Notifications -->
+    <div class="dropdown">
+      <button
+        class="icon-btn position-relative"
+        data-bs-toggle="dropdown"
+        type="button"
+      >
+        <i class="fa-solid fa-bell"></i>
+
+        {% if unread_notifications %}
+        <span
+          class="position-absolute top-0 end-0 translate-middle p-1 rounded-circle"
+          style="background:var(--red)"
+        ></span>
+        {% endif %}
+      </button>
+
+      <div
+        class="dropdown-menu dropdown-menu-end p-2"
+        style="width:320px"
+      >
+        <div class="px-2 py-1 fw-bold small">
+          Notifications
+        </div>
+
+        {% for n in unread_notifications %}
+        <div class="notif-item">
+          <div class="notif-icon">
+            <i class="fa-solid {{ n.icon }}"></i>
+          </div>
+
+          <div>
+            <div class="small fw-semibold">
+              {{ n.title }}
+            </div>
+
+            <div class="small text-soft">
+              {{ n.message }}
+            </div>
+          </div>
+        </div>
+
+        {% else %}
+        <div class="text-soft small p-3 text-center">
+          No notifications yet.
+        </div>
+        {% endfor %}
+
+        <a
+          class="dropdown-item text-center fw-semibold mt-1"
+          href="{{ url_for('admin.notifications') }}"
+        >
+          View all
+        </a>
+      </div>
+    </div>
+
+    <!-- User Profile -->
+    <div class="dropdown">
+      <button
+        class="btn btn-ghost d-flex align-items-center gap-2 px-2"
+        data-bs-toggle="dropdown"
+        type="button"
+      >
+        <span class="avatar-chip">
+          {{ current_user.initials }}
+        </span>
+
+        <span class="d-none d-md-block text-start lh-1">
+          <span class="d-block small fw-bold">
+            {{ current_user.full_name }}
+          </span>
+
+          <span
+            class="d-block text-soft"
+            style="font-size:.68rem"
+          >
+            {{ current_user.role_name|capitalize }}
+          </span>
+        </span>
+
+        <i class="fa-solid fa-chevron-down small text-soft"></i>
+      </button>
+
+      <div class="dropdown-menu dropdown-menu-end">
+
+        <!-- Profile -->
+        <a
+          class="dropdown-item"
+          href="{{ url_for('auth.profile') }}"
+        >
+          <i class="fa-solid fa-user me-2"></i>
+          Profile
+        </a>
+
+        <!-- Settings -->
+        <a
+          class="dropdown-item"
+          href="{{ url_for('admin.settings') }}"
+        >
+          <i class="fa-solid fa-gear me-2"></i>
+          Settings
+        </a>
+
+        <!-- Feedback: hidden for doctors -->
+        {% if current_user.role_name != 'doctor' %}
+        <a
+          class="dropdown-item"
+          href="{{ url_for('feedback.index') }}"
+        >
+          <i class="fa-solid fa-comment-dots me-2"></i>
+          Feedback
+        </a>
+        {% endif %}
+
+        <hr class="divider my-1">
+
+        <!-- Logout -->
+        <a
+          class="dropdown-item text-danger"
+          href="{{ url_for('auth.logout') }}"
+        >
+          <i class="fa-solid fa-right-from-bracket me-2"></i>
+          Logout
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</header>

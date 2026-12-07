@@ -1,0 +1,10 @@
+{
+  "labels": [
+    "Normal",
+    "Very Mild Dementia",
+    "Mild Dementia",
+    "Moderate Dementia"
+  ],
+  "backbone": "EfficientNetB0",
+  "img_size": 160
+}

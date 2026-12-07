@@ -1,0 +1,37 @@
+<footer class="footer mt-auto">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+          <span class="font-head fw-bold fs-5 text-brand">{{ APP_NAME }}</span>
+        </div>
+        <p class="small">{{ APP_TAGLINE }} — an academic clinical decision-support platform for early Alzheimer's screening, MRI management and analytics.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="fw-bold mb-3">Platform</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{{ url_for('main.features') }}">Features</a></li>
+          <li><a href="{{ url_for('main.how_it_works') }}">How it works</a></li>
+          <li><a href="{{ url_for('auth.login') }}">Sign in</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="fw-bold mb-3">Learn</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{{ url_for('main.about') }}">About Alzheimer's</a></li>
+          <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="disclaimer"><i class="fa-solid fa-shield-heart me-1"></i>
+          <strong>Medical disclaimer:</strong> predictions are produced by a placeholder service for academic demonstration and must not be used for real diagnosis.</div>
+      </div>
+    </div>
+    <hr class="divider mt-4">
+    <div class="d-flex flex-wrap justify-content-between small">
+      <span>© 2026 {{ APP_NAME }}. MCA Final Year Project.</span>
+      <span>Built with Flask · SQLite · Bootstrap 5 · Chart.js</span>
+    </div>
+  </div>
+</footer>

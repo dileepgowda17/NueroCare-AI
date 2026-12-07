@@ -1,0 +1,8 @@
+{% extends "public.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}<section class="section text-center"><div class="container">
+<div class="display-1 fw-bold grad-text font-head">404</div>
+<h1 class="h3 fw-bold mt-2">We couldn't find that page</h1>
+<p class="text-soft">The page may have been moved, renamed or never existed.</p>
+<a class="btn btn-brand" href="{{ url_for('main.landing') }}"><i class="fa-solid fa-house me-2"></i>Back to home</a>
+</div></section>{% endblock %}

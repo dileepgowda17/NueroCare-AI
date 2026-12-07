@@ -1,0 +1,26 @@
+{% extends "app_base.html" %}
+{% block title %}Educational articles{% endblock %}
+{% block heading %}Educational articles{% endblock %}
+{% block subheading %}Curated knowledge for patients, carers and clinicians.{% endblock %}
+{% block actions %}
+{% if current_user.role_name == 'admin' %}<a class="btn btn-brand" href="{{ url_for('education.create_article') }}"><i class="fa-solid fa-plus me-2"></i>New article</a>{% endif %}{% endblock %}
+{% block content %}
+<form class="card-soft p-3 mb-3 row g-2 align-items-end" method="get">
+<div class="col-md-6"><label class="form-label">Search</label><input class="form-control" name="q" value="{{ q }}" placeholder="Title or keyword"></div>
+<div class="col-md-4"><label class="form-label">Category</label><select class="form-select" name="category"><option value="">All</option>
+{% for c in categories %}<option {{ 'selected' if category==c }}>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><button class="btn btn-brand w-100">Filter</button></div></form>
+<div class="row g-3">
+{% for a in page.items %}
+<div class="col-md-6 col-xl-4"><div class="card-soft h-100 p-4 d-flex flex-column">
+<div class="feature-icon mb-3"><i class="fa-solid {{ a.icon }}"></i></div>
+<span class="pill pill-secondary mb-2 align-self-start">{{ a.category }}</span>
+<h6 class="fw-bold">{{ a.title }}</h6><p class="small text-soft flex-grow-1">{{ a.summary }}</p>
+<div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('education.view_article', article_id=a.id) }}">Read</a>
+{% if current_user.role_name == 'admin' %}
+<a class="btn btn-ghost btn-sm" href="{{ url_for('education.edit_article', article_id=a.id) }}">Edit</a>
+<form method="post" action="{{ url_for('education.delete_article', article_id=a.id) }}" data-confirm="Delete this article?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-soft-danger btn-sm">Delete</button></form>{% endif %}</div></div></div>
+{% else %}<div class="col-12">{% include "partials/empty.html" %}</div>{% endfor %}
+</div>{% include "partials/pagination.html" %}{% endblock %}
+{% block scripts %}{% endblock %}

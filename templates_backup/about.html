@@ -1,0 +1,22 @@
+{% extends "public.html" %}
+{% block title %}About Alzheimer's Disease{% endblock %}
+{% block content %}
+<section class="hero" style="padding:72px 0 84px"><div class="hero-grid"></div>
+<div class="container position-relative"><div class="eyebrow" style="color:#bfe6f0">Knowledge</div>
+<h1 class="fw-bold">Understanding Alzheimer's disease</h1>
+<p class="lead opacity-90 mb-0 col-lg-8">A progressive neurodegenerative disorder and the most common cause of dementia, accounting for 60–80% of cases worldwide.</p></div></section>
+<section class="section"><div class="container"><div class="row g-4">
+{% for icon, title, text in [
+ ('fa-dna','Pathology','Beta-amyloid plaques and tau tangles disrupt neuronal signalling, causing hippocampal and cortical atrophy visible on structural MRI.'),
+ ('fa-notes-medical','Symptoms','Memory loss, disorientation, language difficulty, impaired judgement, mood changes and eventual loss of independence.'),
+ ('fa-stairs','Stages','Seven clinical stages from no impairment to very severe decline; early detection widens the therapeutic window.'),
+ ('fa-triangle-exclamation','Risk factors','Age, APOE-e4 genotype, family history, hypertension, diabetes, smoking, inactivity, hearing loss and head injury.'),
+ ('fa-microscope','Diagnosis','Clinical interview, MMSE/MoCA cognitive testing, blood panels and MRI volumetry (eTIV, nWBV, ASF).'),
+ ('fa-heart-pulse','Prevention','Blood-pressure control, MIND diet, 150 minutes of weekly aerobic exercise, sleep hygiene and social engagement.')] %}
+<div class="col-md-6"><div class="card-soft h-100 p-4">
+<div class="feature-icon mb-3"><i class="fa-solid {{ icon }}"></i></div>
+<h5 class="fw-bold">{{ title }}</h5><p class="text-soft small mb-0">{{ text }}</p></div></div>
+{% endfor %}
+</div>
+<div class="disclaimer mt-4"><strong>Medical disclaimer:</strong> this content is educational only and never replaces assessment by a qualified neurologist.</div>
+</div></section>{% endblock %}

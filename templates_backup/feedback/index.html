@@ -1,0 +1,39 @@
+{% extends "app_base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block heading %}Feedback{% endblock %}
+{% block subheading %}Share your experience or review submitted feedback.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-lg-4"><form method="post" class="form-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field-group-title">Submit feedback</div>
+<label class="form-label">Subject *</label><input class="form-control mb-3" name="subject" required minlength="5" maxlength="160">
+<label class="form-label">Rating</label><select class="form-select mb-3" name="rating">
+{% for r in [5,4,3,2,1] %}<option value="{{ r }}">{{ r }} star{{ 's' if r > 1 }}</option>{% endfor %}</select>
+<label class="form-label">Message *</label><textarea class="form-control" name="message" rows="5" required minlength="10"></textarea>
+<button class="btn btn-brand w-100 mt-3"><i class="fa-solid fa-paper-plane me-2"></i>Send feedback</button></form></div>
+<div class="col-lg-8"><div class="card-soft p-4">
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h6 class="fw-bold mb-0">Submissions</h6><span class="pill pill-success"><i class="fa-solid fa-star"></i> Average {{ average }}/5</span></div>
+<div class="d-grid gap-3">
+{% for f in page.items %}
+<div class="p-3 rounded-4" style="background:var(--surface-2)">
+<div class="d-flex justify-content-between flex-wrap gap-2">
+<div><div class="fw-semibold">{{ f.subject }}</div>
+<div class="small text-soft">{{ f.user.full_name if f.user else 'Guest' }} · {{ f.created_at|dt }}</div></div>
+<div class="d-flex align-items-center gap-2">
+<span class="pill pill-warning">{{ f.rating }}★</span>
+<span class="pill pill-{{ 'info' if f.status=='new' else ('success' if f.status=='closed' else 'secondary') }}">{{ f.status }}</span></div></div>
+<p class="small text-soft mt-2 mb-0">{{ f.message }}</p>
+{% if current_user.role_name == 'admin' %}
+<div class="d-flex gap-2 mt-2">
+<form method="post" action="{{ url_for('feedback.update_status', feedback_id=f.id) }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<select class="form-select form-select-sm" name="status">
+{% for s in ['new','reviewed','closed'] %}<option {{ 'selected' if f.status==s }}>{{ s }}</option>{% endfor %}</select>
+<button class="btn btn-ghost btn-sm">Update</button></form>
+<form method="post" action="{{ url_for('feedback.delete', feedback_id=f.id) }}" data-confirm="Delete this feedback?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-soft-danger btn-sm">Delete</button></form></div>{% endif %}
+</div>
+{% else %}{% include "partials/empty.html" %}{% endfor %}
+</div>{% include "partials/pagination.html" %}</div></div></div>{% endblock %}
+{% block scripts %}{% endblock %}

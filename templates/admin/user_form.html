@@ -1,0 +1,328 @@
+{% extends "app_base.html" %}
+
+{% block title %}Add user{% endblock %}
+
+{% block heading %}Add user{% endblock %}
+
+{% block subheading %}Create an account with a specific role.{% endblock %}
+
+{% block actions %}{% endblock %}
+
+{% block content %}
+
+<form method="post" class="form-card">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="row g-3">
+
+        <!-- Full Name -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Full name *
+            </label>
+
+            <input
+                class="form-control"
+                name="full_name"
+                value="{{ form.full_name or '' }}"
+                required>
+        </div>
+
+
+        <!-- Email -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Email *
+            </label>
+
+            <input
+                class="form-control"
+                type="email"
+                name="email"
+                value="{{ form.email or '' }}"
+                required>
+        </div>
+
+
+        <!-- Phone -->
+        <div class="col-md-4">
+            <label class="form-label">
+                Phone
+            </label>
+
+            <input
+                class="form-control"
+                name="phone"
+                value="{{ form.phone or '' }}">
+        </div>
+
+
+        <!-- Role -->
+        <div class="col-md-4">
+            <label class="form-label">
+                Role *
+            </label>
+
+            <select
+                class="form-select"
+                name="role_id"
+                id="role_id"
+                required>
+
+                {% for r in roles %}
+                <option
+                    value="{{ r.id }}"
+                    data-role="{{ r.name }}"
+                    {% if loop.first %}selected{% endif %}>
+                    {{ r.name|capitalize }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <!-- Password -->
+        <div class="col-md-4">
+            <label class="form-label">
+                Password *
+            </label>
+
+            <input
+                class="form-control"
+                type="password"
+                name="password"
+                required
+                minlength="6">
+        </div>
+
+
+        <!-- PATIENT SELECTION -->
+        <div
+            class="col-md-6"
+            id="patient-field"
+            style="display:none;">
+
+            <label class="form-label">
+                Patient *
+            </label>
+
+            <select
+                class="form-select"
+                name="patient_id"
+                id="patient_id">
+
+                <option value="">
+                    Select existing patient
+                </option>
+
+                {% for patient in patients %}
+
+                    {% if not patient.user_id or patient.id == selected_patient_id %}
+
+                    <option
+                        value="{{ patient.id }}"
+                        {% if patient.id == selected_patient_id %}
+                            selected
+                        {% endif %}>
+
+                        {{ patient.full_name }} — {{ patient.code }}
+
+                    </option>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </select>
+
+            <div class="small text-soft mt-1">
+                Select the existing patient record to link this login account.
+            </div>
+
+        </div>
+
+
+        <!-- DOCTOR SELECTION -->
+        <div
+            class="col-md-6"
+            id="doctor-field"
+            style="display:none;">
+
+            <label class="form-label">
+                Doctor *
+            </label>
+
+            <select
+                class="form-select"
+                name="doctor_id"
+                id="doctor_id">
+
+                <option value="">
+                    Select existing doctor
+                </option>
+
+                {% for doctor in doctors %}
+
+                <!--
+                    Show ALL existing doctors.
+                    Do not filter using doctor.user_id because
+                    existing doctors may already have login accounts.
+                -->
+
+                <option
+                    value="{{ doctor.id }}"
+                    {% if doctor.id == selected_doctor_id %}
+                        selected
+                    {% endif %}>
+
+                    {{ doctor.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <div class="small text-soft mt-1">
+                Select the existing doctor record to link this login account.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Buttons -->
+    <div class="d-flex gap-2 mt-4">
+
+        <button class="btn btn-brand">
+            <i class="fa-solid fa-floppy-disk me-2"></i>
+            Create user
+        </button>
+
+        <button
+            type="reset"
+            class="btn btn-ghost">
+            Reset
+        </button>
+
+        <a
+            class="btn btn-ghost ms-auto"
+            href="{{ url_for('admin.users') }}">
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+function updateAccountLinkField() {
+
+    const roleSelect =
+        document.getElementById("role_id");
+
+    const patientField =
+        document.getElementById("patient-field");
+
+    const doctorField =
+        document.getElementById("doctor-field");
+
+    const patientSelect =
+        document.getElementById("patient_id");
+
+    const doctorSelect =
+        document.getElementById("doctor_id");
+
+    const selectedOption =
+        roleSelect.options[roleSelect.selectedIndex];
+
+    const role =
+        selectedOption.dataset.role;
+
+
+    /*
+     * PATIENT
+     */
+    if (role === "patient") {
+
+        patientField.style.display = "block";
+
+        doctorField.style.display = "none";
+
+        patientSelect.required = true;
+
+        doctorSelect.required = false;
+
+        doctorSelect.value = "";
+
+    }
+
+
+    /*
+     * DOCTOR
+     */
+    else if (role === "doctor") {
+
+        patientField.style.display = "none";
+
+        doctorField.style.display = "block";
+
+        patientSelect.required = false;
+
+        doctorSelect.required = true;
+
+        patientSelect.value = "";
+
+    }
+
+
+    /*
+     * ADMIN
+     */
+    else {
+
+        patientField.style.display = "none";
+
+        doctorField.style.display = "none";
+
+        patientSelect.required = false;
+
+        doctorSelect.required = false;
+
+        patientSelect.value = "";
+
+        doctorSelect.value = "";
+
+    }
+
+}
+
+
+/*
+ * Change fields whenever role changes
+ */
+document
+    .getElementById("role_id")
+    .addEventListener(
+        "change",
+        updateAccountLinkField
+    );
+
+
+/*
+ * Set correct fields when page loads
+ */
+updateAccountLinkField();
+
+</script>
+
+{% endblock %}

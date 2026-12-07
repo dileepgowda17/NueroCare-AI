@@ -1,0 +1,92 @@
+{% extends "public.html" %}
+{% block title %}Alzheimer's Disease Prediction System{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="pill" style="background:rgba(255,255,255,.18);color:#fff"><i class="fa-solid fa-shield-heart"></i> Clinical decision support</span>
+        <h1 class="display-5 fw-bold mt-3">Early Alzheimer's screening, beautifully organised.</h1>
+        <p class="lead opacity-90 mt-3">{{ APP_NAME }} unifies patient records, MRI scans, clinical biomarkers and prediction analytics in one secure healthcare workspace — ready for AI model integration.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-light-glass btn-lg"><i class="fa-solid fa-user-plus me-2"></i>Create account</a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-light-glass btn-lg"><i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Sign in</a>
+        </div>
+        <div class="row g-3 mt-4">
+          {% for label, value, icon in [('Patients', stats.patients, 'fa-hospital-user'), ('Predictions', stats.predictions, 'fa-wave-square'), ('Specialists', stats.doctors, 'fa-user-doctor'), ('Articles', stats.articles, 'fa-book-medical')] %}
+          <div class="col-6 col-md-3"><div class="stat-glass">
+            <i class="fa-solid {{ icon }} mb-2 d-block opacity-75"></i>
+            <div class="font-head fw-bold fs-4">{{ value }}</div>
+            <div class="small opacity-75">{{ label }}</div></div></div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div><div class="eyebrow">Live preview</div><h5 class="fw-bold mb-0" style="color:var(--ink)">Prediction distribution</h5></div>
+            <span class="pill pill-info"><i class="fa-solid fa-chart-pie"></i> Chart.js</span>
+          </div>
+          <canvas id="heroChart" height="200"></canvas>
+          <div class="disclaimer mt-3">
+    <i class="fa-solid fa-circle-info me-1"></i>
+    MRI predictions are generated using the trained EfficientNetB0 deep-learning model.
+    Results are for research and educational purposes only and are not a medical diagnosis.
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Why {{ APP_NAME }}</div>
+      <h2 class="fw-bold">A complete hospital-grade workflow</h2>
+      <p class="text-soft">From patient intake to printable clinical reports.</p>
+    </div>
+    <div class="row g-4">
+      {% for icon, title, text in [
+        ('fa-hospital-user','Patient management','Register, search, edit and archive patients with full medical, MRI and prediction history.'),
+        ('fa-brain','MRI repository','Secure PNG/JPG uploads with preview, authenticated serving and scan metadata.'),
+        ('fa-wave-square','Clinical prediction','MMSE, eTIV, nWBV, ASF and SES captured in a validated professional form.'),
+        ('fa-chart-pie','Analytics','Distribution, gender, age, monthly trend and MRI upload charts.'),
+        ('fa-file-medical','Reports','Prediction, patient, MRI, doctor, daily and monthly reports with PDF export.'),
+        ('fa-shield-halved','Security','Password hashing, role-based access, CSRF protection and audit logs.')] %}
+      <div class="col-md-6 col-lg-4"><div class="card-soft h-100 p-4 fade-up">
+        <div class="feature-icon mb-3"><i class="fa-solid {{ icon }}"></i></div>
+        <h5 class="fw-bold">{{ title }}</h5><p class="text-soft small mb-0">{{ text }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="eyebrow">Knowledge base</div>
+        <h2 class="fw-bold">Educational library for patients & carers</h2>
+        <p class="text-soft">Symptoms, causes, stages, risk factors, diet, exercise and FAQs — curated and searchable inside the app.</p>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-brand">Explore the library</a>
+      </div>
+      <div class="col-lg-7"><div class="row g-3">
+        {% for a in articles %}
+        <div class="col-md-6"><div class="card-soft h-100 p-4">
+          <div class="feature-icon mb-3"><i class="fa-solid {{ a.icon }}"></i></div>
+          <span class="pill pill-secondary mb-2">{{ a.category }}</span>
+          <h6 class="fw-bold">{{ a.title }}</h6>
+          <p class="text-soft small mb-0">{{ a.summary }}</p></div></div>
+        {% endfor %}
+      </div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+buildChart('heroChart', {type:'doughnut', data:{labels:['Normal','Very Mild','Mild','Moderate'],
+ datasets:[{data:[42,26,19,13], backgroundColor:chartTheme().palette, borderWidth:0}]},
+ options:{cutout:'62%', plugins:{legend:{position:'bottom'}}}});
+</script>{% endblock %}

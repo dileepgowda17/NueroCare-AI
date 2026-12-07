@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex flex-column min-vh-100">
+  {% include "partials/public_nav.html" %}
+  <main class="flex-grow-1">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subheading %}Welcome back, {{ current_user.full_name }} · last login {{ previous_login or 'first session' }}{% endblock %}
+{% block actions %}
+{% if current_user.role_name in ['admin','doctor'] %}
+<a class="btn btn-ghost" href="{{ url_for('patients.create_patient') }}"><i class="fa-solid fa-user-plus me-2"></i>New patient</a>
+<a class="btn btn-brand" href="{{ url_for('prediction.clinical') }}"><i class="fa-solid fa-wave-square me-2"></i>New prediction</a>
+{% endif %}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+{% for label,value,icon,grad in [('Total Patients',stats.total_patients,'fa-hospital-user','bg-grad-brand'),('Total Predictions',stats.total_predictions,'fa-wave-square','bg-grad-mint'),("Today's Predictions",stats.today_predictions,'fa-calendar-day','bg-grad-amber'),('MRI Uploads',stats.mri_uploads,'fa-brain','bg-grad-rose')] %}
+<div class="col-6 col-lg-3"><div class="kpi fade-up">
+<div class="d-flex justify-content-between align-items-start">
+<div><div class="kpi-value">{{ value }}</div><div class="kpi-label">{{ label }}</div></div>
+<div class="kpi-icon {{ grad }}"><i class="fa-solid {{ icon }}"></i></div></div></div></div>
+{% endfor %}
+</div>
+<div class="row g-3">
+<div class="col-lg-7"><div class="card-soft p-4 h-100">
+<h6 class="fw-bold mb-3">Monthly statistics</h6><canvas id="monthly" height="150"></canvas></div></div>
+<div class="col-lg-5"><div class="card-soft p-4 h-100">
+<h6 class="fw-bold mb-3">Prediction distribution</h6><canvas id="dist" height="180"></canvas></div></div>
+<div class="col-lg-7"><div class="card-soft p-4 h-100">
+<div class="d-flex justify-content-between mb-3"><h6 class="fw-bold mb-0">Recent predictions</h6>
+<a class="small fw-semibold text-brand" href="{{ url_for('prediction.history') }}">View all</a></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Patient</th><th>Result</th><th>Confidence</th><th>Date</th></tr></thead><tbody>
+{% for p in recent_predictions %}<tr>
+<td><a class="fw-semibold text-brand" href="{{ url_for('prediction.result', prediction_id=p.id) }}">{{ p.patient.full_name }}</a></td>
+<td><span class="pill pill-{{ p.risk_level|risk_class }}">{{ p.result_label }}</span></td>
+<td>{{ p.confidence }}%</td><td class="text-soft">{{ p.created_at|d }}</td></tr>
+{% else %}<tr><td colspan="4">{% include "partials/empty.html" %}</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<div class="col-lg-5"><div class="card-soft p-4 h-100">
+<h6 class="fw-bold mb-3">Activity timeline</h6>
+<div class="timeline">{% for log in timeline %}
+<div class="timeline-item"><div class="small fw-semibold">{{ log.action }}</div>
+<div class="small text-soft">{{ log.detail }}</div>
+<div class="text-soft" style="font-size:.72rem">{{ log.created_at|dt }}</div></div>
+{% else %}<p class="small text-soft">No activity recorded.</p>{% endfor %}</div></div></div>
+<div class="col-lg-7"><div class="card-soft p-4">
+<h6 class="fw-bold mb-3">Recent patients</h6>
+<div class="table-responsive"><table class="table"><thead><tr><th>Code</th><th>Name</th><th>Age</th><th>Gender</th><th></th></tr></thead><tbody>
+{% for p in recent_patients %}<tr><td class="fw-semibold">{{ p.code }}</td><td>{{ p.full_name }}</td><td>{{ p.age }}</td>
+<td><span class="pill pill-secondary">{{ p.gender }}</span></td>
+<td class="text-end"><a class="btn btn-ghost btn-sm" href="{{ url_for('patients.view_patient', patient_id=p.id) }}">Open</a></td></tr>
+{% else %}<tr><td colspan="5">{% include "partials/empty.html" %}</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<div class="col-lg-5"><div class="card-soft p-4">
+<h6 class="fw-bold mb-3">Notifications</h6>
+{% for n in notifications %}<div class="notif-item"><div class="notif-icon"><i class="fa-solid {{ n.icon }}"></i></div>
+<div><div class="small fw-semibold">{{ n.title }}</div><div class="small text-soft">{{ n.message }}</div>
+<div class="text-soft" style="font-size:.72rem">{{ n.created_at|dt }}</div></div></div>
+{% else %}<p class="small text-soft">You are all caught up.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const C = {{ charts|tojson }};
+buildChart('monthly',{type:'line',data:{labels:C.months,datasets:[
+{label:'Predictions',data:C.monthly_predictions,borderColor:'#0e7490',backgroundColor:'rgba(14,116,144,.12)',fill:true,tension:.4},
+{label:'MRI uploads',data:C.monthly_mri,borderColor:'#5b6ef5',backgroundColor:'rgba(91,110,245,.10)',fill:true,tension:.4}]},
+options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:chartTheme().grid}},x:{grid:{display:false}}}}});
+buildChart('dist',{type:'doughnut',data:{labels:C.labels,datasets:[{data:C.distribution,backgroundColor:chartTheme().palette,borderWidth:0}]},
+options:{cutout:'62%',plugins:{legend:{position:'bottom'}}}});
+</script>{% endblock %}

@@ -1,0 +1,40 @@
+
+{% extends "public.html" %}
+{% block title %}{{ "Access Denied" if code == 403 else "Error " ~ code }}{% endblock %}
+
+{% block content %}
+<section class="section text-center">
+    <div class="container">
+
+        {% if code == 403 %}
+            <div class="display-1 fw-bold grad-text font-head">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h1 class="h3 fw-bold mt-3">Access Denied</h1>
+
+            <p class="text-soft">
+                You don't have permission to access this page.
+            </p>
+
+        {% else %}
+            <div class="display-1 fw-bold grad-text font-head">
+                {{ code }}
+            </div>
+
+            <h1 class="h3 fw-bold mt-2">
+                Something went wrong
+            </h1>
+
+            <p class="text-soft">{{ message }}</p>
+        {% endif %}
+
+        <a class="btn btn-brand mt-3"
+           href="{{ url_for('main.landing') }}">
+            <i class="fa-solid fa-house me-2"></i>
+            Back to Home
+        </a>
+
+    </div>
+</section>
+{% endblock %}

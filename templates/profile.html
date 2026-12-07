@@ -1,0 +1,31 @@
+{% extends "app_base.html" %}
+{% block title %}My profile{% endblock %}
+{% block heading %}My profile{% endblock %}
+{% block subheading %}Update your personal details and password.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-lg-4"><div class="card-soft p-4 text-center">
+<div class="avatar-chip mx-auto mb-3" style="width:72px;height:72px;font-size:1.4rem">{{ user.initials }}</div>
+<h5 class="fw-bold mb-0">{{ user.full_name }}</h5>
+<span class="pill pill-info mt-2">{{ user.role_name|capitalize }}</span>
+<div class="small text-soft mt-3">{{ user.email }}</div>
+<div class="small text-soft">Joined {{ user.created_at|d }}</div>
+<div class="small text-soft">Last login {{ user.last_login|dt }}</div></div></div>
+<div class="col-lg-8">
+<form method="post" class="form-card mb-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field-group-title">Personal details</div>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="full_name" value="{{ user.full_name }}" required></div>
+<div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ user.phone or '' }}"></div>
+<div class="col-12"><label class="form-label">Profile picture URL</label><input class="form-control" name="avatar" value="{{ user.avatar or '' }}" placeholder="https://…"></div></div>
+<button class="btn btn-brand mt-3"><i class="fa-solid fa-floppy-disk me-2"></i>Save profile</button></form>
+<form method="post" class="form-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="action" value="password">
+<div class="field-group-title">Change password</div>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Current password</label><input class="form-control" type="password" name="current_password" required></div>
+<div class="col-md-6"><label class="form-label">New password</label><input class="form-control" type="password" name="new_password" required minlength="6"></div></div>
+<button class="btn btn-brand mt-3"><i class="fa-solid fa-key me-2"></i>Update password</button></form>
+</div></div>{% endblock %}
+{% block scripts %}{% endblock %}

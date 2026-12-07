@@ -1,0 +1,18 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.1
+Werkzeug==3.0.3
+SQLAlchemy==2.0.30
+python-dotenv==1.0.1
+
+# --- Machine learning / deep learning pipeline (ml/) ---
+tensorflow-cpu==2.21.0     # use `tensorflow==2.21.0` if you have a CUDA GPU
+numpy>=1.26
+pillow>=10.3
+scikit-learn>=1.5
+matplotlib>=3.8
+seaborn>=0.13
+
+# --- Automatic dataset download ---
+datasets>=2.19            # Hugging Face (default, no credentials needed)
+kaggle>=1.6               # optional fallback, needs ~/.kaggle/kaggle.json

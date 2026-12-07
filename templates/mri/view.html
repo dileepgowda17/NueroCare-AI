@@ -1,0 +1,20 @@
+{% extends "app_base.html" %}
+{% block title %}MRI scan{% endblock %}
+{% block heading %}MRI scan{% endblock %}
+{% block subheading %}{{ image.patient.full_name }} · {{ image.scan_type }}{% endblock %}
+{% block content %}<div class="row g-3">
+<div class="col-lg-7"><div class="card-soft p-3">
+<img class="w-100 rounded-4" src="{{ url_for('mri.serve_file', filename=image.filename) }}" alt="MRI scan of {{ image.patient.full_name }}"></div></div>
+<div class="col-lg-5"><div class="card-soft p-4">
+<div class="d-grid gap-2 small mb-3">
+<div><i class="fa-solid fa-hospital-user text-brand me-2"></i>{{ image.patient.full_name }} ({{ image.patient.code }})</div>
+<div><i class="fa-solid fa-file-image text-brand me-2"></i>{{ image.original_name }}</div>
+<div><i class="fa-solid fa-clock text-brand me-2"></i>{{ image.uploaded_at|dt }}</div>
+<div><i class="fa-solid fa-note-sticky text-brand me-2"></i>{{ image.notes or 'No notes' }}</div></div>
+{% if current_user.role_name in ['admin','doctor'] %}
+<form method="post" action="{{ url_for('prediction.from_mri', image_id=image.id) }}" data-loading><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-brand w-100 mb-2"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Run MRI prediction</button></form>
+<form method="post" action="{{ url_for('mri.delete_image', image_id=image.id) }}" data-confirm="Delete this MRI scan?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-soft-danger w-100"><i class="fa-solid fa-trash me-2"></i>Delete scan</button></form>{% endif %}
+<div class="disclaimer mt-3"><i class="fa-solid fa-circle-info me-1"></i> This system is an academic demonstration. Model output is not a medical diagnosis.</div>
+</div></div></div>{% endblock %}

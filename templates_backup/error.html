@@ -1,0 +1,8 @@
+{% extends "public.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}<section class="section text-center"><div class="container">
+<div class="display-1 fw-bold grad-text font-head">{{ code }}</div>
+<h1 class="h3 fw-bold mt-2">Something went wrong</h1>
+<p class="text-soft">{{ message }}</p>
+<a class="btn btn-brand" href="{{ url_for('main.landing') }}"><i class="fa-solid fa-house me-2"></i>Back to home</a>
+</div></section>{% endblock %}

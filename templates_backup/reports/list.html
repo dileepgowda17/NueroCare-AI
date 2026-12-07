@@ -1,0 +1,37 @@
+{% extends "app_base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports{% endblock %}
+{% block subheading %}Generate, search and export clinical reports.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+{% if current_user.role_name in ['admin','doctor'] %}
+<form method="post" action="{{ url_for('reports.generate') }}" class="form-card mb-3 row g-3 align-items-end"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col-md-3"><label class="form-label">Report type</label><select class="form-select" name="report_type" required>
+{% for t in types %}<option value="{{ t }}">{{ t|capitalize }} report</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Patient (optional)</label><select class="form-select" name="patient_id">
+<option value="">—</option>{% for p in patients %}<option value="{{ p.id }}">{{ p.code }} · {{ p.full_name }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Prediction (optional)</label><select class="form-select" name="prediction_id">
+<option value="">—</option>{% for p in predictions %}<option value="{{ p.id }}">#{{ p.id }} · {{ p.patient.full_name }} · {{ p.result_label }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><button class="btn btn-brand w-100"><i class="fa-solid fa-file-circle-plus me-2"></i>Generate</button></div>
+<div class="col-12"><label class="form-label">Summary note</label><input class="form-control" name="summary" maxlength="500"></div>
+</form>{% endif %}
+<form class="card-soft p-3 mb-3 row g-2 align-items-end" method="get">
+<div class="col-md-7"><label class="form-label">Search reports</label><input class="form-control" name="q" value="{{ q }}" placeholder="Title or code"></div>
+<div class="col-md-3"><label class="form-label">Type</label><select class="form-select" name="type"><option value="">All</option>
+{% for t in types %}<option {{ 'selected' if rtype==t }}>{{ t }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><button class="btn btn-brand w-100">Filter</button></div></form>
+<div class="table-wrap"><div class="table-responsive"><table class="table">
+<thead><tr><th>Code</th><th>Title</th><th>Type</th><th>Patient</th><th>Created</th><th class="text-end">Actions</th></tr></thead><tbody>
+{% for r in page.items %}<tr><td class="fw-semibold">{{ r.code }}</td><td>{{ r.title }}</td>
+<td><span class="pill pill-info">{{ r.report_type }}</span></td>
+<td class="small">{{ r.patient.full_name if r.patient else '—' }}</td><td class="small text-soft">{{ r.created_at|d }}</td>
+<td class="text-end"><div class="d-inline-flex gap-1">
+<a class="icon-btn" href="{{ url_for('reports.view_report', report_id=r.id) }}"><i class="fa-solid fa-eye"></i></a>
+<a class="icon-btn" href="{{ url_for('reports.print_report', report_id=r.id) }}" target="_blank"><i class="fa-solid fa-print"></i></a>
+{% if current_user.role_name in ['admin','doctor'] %}
+<form method="post" action="{{ url_for('reports.delete_report', report_id=r.id) }}" data-confirm="Delete report {{ r.code }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="icon-btn text-danger"><i class="fa-solid fa-trash"></i></button></form>{% endif %}
+</div></td></tr>
+{% else %}<tr><td colspan="6">{% include "partials/empty.html" %}</td></tr>{% endfor %}
+</tbody></table></div></div>{% include "partials/pagination.html" %}{% endblock %}
+{% block scripts %}{% endblock %}

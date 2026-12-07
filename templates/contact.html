@@ -1,0 +1,23 @@
+{% extends "public.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="row g-4 align-items-start">
+<div class="col-lg-5">
+<div class="eyebrow">Contact</div><h1 class="fw-bold h2">Talk to our care team</h1>
+<p class="text-soft">Questions about screening, reports or platform access? Send us a message.</p>
+<div class="card-soft p-4 mt-3 d-grid gap-3 small">
+<div><i class="fa-solid fa-location-dot text-brand me-2"></i>NeuroCare Institute of Neurosciences, Chennai</div>
+<div><i class="fa-solid fa-envelope text-brand me-2"></i>support@neurocare.health</div>
+<div><i class="fa-solid fa-phone text-brand me-2"></i>+91 44 4000 1200</div>
+<div><i class="fa-solid fa-clock text-brand me-2"></i>Mon–Sat, 9:00 – 18:00 IST</div>
+</div></div>
+<div class="col-lg-7"><form method="post" class="form-card" data-loading>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field-group-title">Send a message</div>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="name" required minlength="3" maxlength="120"></div>
+<div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required maxlength="150"></div>
+<div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required minlength="10" maxlength="2000"></textarea></div>
+</div>
+<button class="btn btn-brand mt-4"><i class="fa-solid fa-paper-plane me-2"></i>Send message</button>
+</form></div></div></div></section>{% endblock %}

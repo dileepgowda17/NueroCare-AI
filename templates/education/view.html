@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block heading %}{{ article.title }}{% endblock %}
+{% block subheading %}{{ article.category }} · published {{ article.created_at|d }}{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="row g-3"><div class="col-lg-8"><div class="card-soft p-4">
+<div class="feature-icon mb-3"><i class="fa-solid {{ article.icon }}"></i></div>
+<p class="lead">{{ article.summary }}</p><hr class="divider">
+<p style="white-space:pre-line">{{ article.content }}</p>
+<div class="disclaimer mt-3"><strong>Medical disclaimer:</strong> educational content only; consult a qualified neurologist.</div>
+</div></div>
+<div class="col-lg-4"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Related articles</h6>
+<div class="d-grid gap-2">{% for r in related %}
+<a class="p-2 rounded-3 small fw-semibold" style="background:var(--surface-2)" href="{{ url_for('education.view_article', article_id=r.id) }}">{{ r.title }}</a>
+{% else %}<span class="small text-soft">No related articles.</span>{% endfor %}</div></div></div></div>{% endblock %}
+{% block scripts %}{% endblock %}

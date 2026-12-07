@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block heading %}Analytics{% endblock %}
+{% block subheading %}Visual insight across predictions, patients and MRI uploads.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-lg-6"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Prediction distribution</h6><canvas id="c1" height="200"></canvas></div></div>
+<div class="col-lg-6"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Monthly predictions</h6><canvas id="c2" height="200"></canvas></div></div>
+<div class="col-lg-4"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Gender distribution</h6><canvas id="c3" height="220"></canvas></div></div>
+<div class="col-lg-4"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Age distribution</h6><canvas id="c4" height="220"></canvas></div></div>
+<div class="col-lg-4"><div class="card-soft p-4"><h6 class="fw-bold mb-3">MRI upload trend</h6><canvas id="c5" height="220"></canvas></div></div>
+</div>{% endblock %}
+{% block scripts %}<script>
+const C = {{ charts|tojson }}, T = chartTheme();
+buildChart('c1',{type:'pie',data:{labels:C.labels,datasets:[{data:C.distribution,backgroundColor:T.palette,borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+buildChart('c2',{type:'bar',data:{labels:C.months,datasets:[{label:'Predictions',data:C.monthly_predictions,backgroundColor:'#0e7490',borderRadius:8}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:T.grid}},x:{grid:{display:false}}}}});
+buildChart('c3',{type:'doughnut',data:{labels:C.gender_labels,datasets:[{data:C.gender_values,backgroundColor:T.palette,borderWidth:0}]},options:{cutout:'60%',plugins:{legend:{position:'bottom'}}}});
+buildChart('c4',{type:'bar',data:{labels:C.age_labels,datasets:[{label:'Patients',data:C.age_values,backgroundColor:'#5b6ef5',borderRadius:8}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:T.grid}}}}});
+buildChart('c5',{type:'line',data:{labels:C.months,datasets:[{label:'MRI uploads',data:C.monthly_mri,borderColor:'#12b886',backgroundColor:'rgba(18,184,134,.14)',fill:true,tension:.4}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:T.grid}},x:{grid:{display:false}}}}});
+</script>{% endblock %}

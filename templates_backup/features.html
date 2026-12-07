@@ -1,0 +1,29 @@
+{% extends "public.html" %}
+{% block title %}Features{% endblock %}
+{% block content %}
+<section class="hero" style="padding:72px 0 84px"><div class="hero-grid"></div>
+<div class="container position-relative"><div class="eyebrow" style="color:#bfe6f0">Platform</div>
+<h1 class="fw-bold">Everything an Alzheimer's screening unit needs</h1>
+<p class="lead opacity-90 col-lg-8 mb-0">Three roles, thirteen database tables, full CRUD, analytics and printable reports.</p></div></section>
+<section class="section"><div class="container">
+<div class="row g-4">
+{% for role, icon, items in [
+ ('Administrator','fa-shield-halved',['Manage users, doctors and patients','Review MRI uploads and clinical data','Prediction history and audit logs','Educational article CRUD','Feedback moderation','Report generation and system settings']),
+ ('Doctor','fa-user-doctor',['Register and edit patients','Upload and preview MRI scans','Enter clinical biomarkers','Generate and review predictions','Search patients instantly','Print and export reports']),
+ ('Patient','fa-hospital-user',['Self registration and secure login','View personal prediction history','Read and print reports','Browse the educational library','Update profile and password','Submit feedback'])] %}
+<div class="col-lg-4"><div class="card-soft h-100 p-4">
+<div class="feature-icon mb-3"><i class="fa-solid {{ icon }}"></i></div>
+<h5 class="fw-bold mb-3">{{ role }}</h5>
+<ul class="list-unstyled small d-grid gap-2 mb-0">
+{% for i in items %}<li class="text-soft"><i class="fa-solid fa-circle-check me-2 text-brand"></i>{{ i }}</li>{% endfor %}
+</ul></div></div>
+{% endfor %}
+</div>
+<div class="card-soft p-4 mt-4">
+<h5 class="fw-bold">Technical highlights</h5>
+<div class="row g-3 mt-2 small text-soft">
+{% for t in ['Flask blueprints & clean architecture','SQLAlchemy ORM on SQLite','Session authentication with hashed passwords','CSRF protection on every form','Server-side validation everywhere','Pagination, filters and global search','Chart.js analytics dashboards','Dark mode, toasts and loading states','Swappable prediction service for CNN / Random Forest'] %}
+<div class="col-md-4"><i class="fa-solid fa-code me-2 text-brand"></i>{{ t }}</div>
+{% endfor %}
+</div></div>
+</div></section>{% endblock %}

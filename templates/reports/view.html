@@ -1,0 +1,10 @@
+{% extends "app_base.html" %}
+{% block title %}Report{% endblock %}
+{% block heading %}Report {{ report.code }}{% endblock %}
+{% block subheading %}{{ report.title }} · generated {{ report.created_at|dt }}{% endblock %}
+{% block actions %}
+<a class="btn btn-ghost" href="{{ url_for('reports.print_report', report_id=report.id) }}" target="_blank"><i class="fa-solid fa-print me-2"></i>Print</a>
+<a class="btn btn-brand" href="{{ url_for('reports.print_report', report_id=report.id) }}" target="_blank"><i class="fa-solid fa-file-pdf me-2"></i>Export PDF</a>{% endblock %}
+{% block content %}
+{% include "partials/report_body.html" %}{% endblock %}
+{% block scripts %}{% endblock %}

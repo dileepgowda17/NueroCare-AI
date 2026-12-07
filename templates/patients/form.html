@@ -1,0 +1,28 @@
+{% extends "app_base.html" %}
+{% block title %}{{ mode }} patient{% endblock %}
+{% block heading %}{{ mode }} patient{% endblock %}
+{% block subheading %}All fields are validated on the server before saving.{% endblock %}
+{% block content %}
+<form method="post" class="form-card" data-loading><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field-group-title">Demographics</div>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control" name="full_name" value="{{ form.full_name or '' }}" required minlength="3"></div>
+<div class="col-md-3"><label class="form-label">Age *</label><input class="form-control" type="number" name="age" min="1" max="120" value="{{ form.age or '' }}" required></div>
+<div class="col-md-3"><label class="form-label">Gender *</label><select class="form-select" name="gender" required>
+<option value="">Select…</option>{% for g in ['Male','Female','Other'] %}<option {{ 'selected' if form.gender==g }}>{{ g }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ form.email or '' }}"></div>
+<div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ form.phone or '' }}"></div>
+<div class="col-12"><label class="form-label">Address</label><input class="form-control" name="address" value="{{ form.address or '' }}"></div>
+</div>
+<hr class="divider"><div class="field-group-title">Clinical context</div>
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label">Education (years)</label><input class="form-control" type="number" name="education_years" min="0" max="30" value="{{ form.education_years or '' }}"></div>
+<div class="col-md-4"><label class="form-label">SES (1–5)</label><input class="form-control" type="number" name="ses" min="1" max="5" value="{{ form.ses or '' }}"></div>
+<div class="col-md-4"><label class="form-label">Assigned doctor</label><select class="form-select" name="doctor_id">
+<option value="">Unassigned</option>{% for d in doctors %}<option value="{{ d.id }}" {{ 'selected' if patient and patient.doctor_id==d.id }}>{{ d.name }} · {{ d.specialization }}</option>{% endfor %}</select></div>
+<div class="col-12"><label class="form-label">Medical history</label><textarea class="form-control" name="medical_history" rows="4">{{ form.medical_history or '' }}</textarea></div>
+</div>
+<div class="d-flex gap-2 mt-4"><button class="btn btn-brand"><i class="fa-solid fa-floppy-disk me-2"></i>Save patient</button>
+<button type="reset" class="btn btn-ghost">Reset</button>
+<a class="btn btn-ghost ms-auto" href="{{ url_for('patients.list_patients') }}">Cancel</a></div>
+</form>{% endblock %}

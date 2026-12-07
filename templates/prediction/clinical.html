@@ -1,0 +1,36 @@
+{% extends "app_base.html" %}
+{% block title %}Clinical prediction{% endblock %}
+{% block heading %}Clinical prediction{% endblock %}
+{% block subheading %}Enter validated biomarkers to generate a screening prediction.{% endblock %}
+{% block content %}
+<form method="post" class="form-card" data-loading><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field-group-title">Patient</div>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Patient name *</label><select class="form-select" name="patient_id" required>
+<option value="">Select patient…</option>
+{% for p in patients %}<option value="{{ p.id }}" {{ 'selected' if selected == p.id }}>{{ p.code }} · {{ p.full_name }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Age *</label><input class="form-control" type="number" name="age" min="1" max="120" value="{{ form.age or '' }}" required></div>
+<div class="col-md-3"><label class="form-label">Gender *</label><select class="form-select" name="gender" required>
+<option value="">Select…</option>{% for g in ['Male','Female','Other'] %}<option {{ 'selected' if form.gender==g }}>{{ g }}</option>{% endfor %}</select></div>
+</div>
+<hr class="divider"><div class="field-group-title">Biomarkers</div>
+<div class="row g-3">
+<div class="col-md-3"><label class="form-label">Education (years)</label><input class="form-control" type="number" name="education_years" min="0" max="30" value="{{ form.education_years or '' }}"></div>
+<div class="col-md-3"><label class="form-label">SES (1–5)</label><input class="form-control" type="number" name="ses" min="1" max="5" value="{{ form.ses or '' }}"></div>
+<div class="col-md-3"><label class="form-label">MMSE (0–30) *</label><input class="form-control" type="number" step="0.1" name="mmse" min="0" max="30" value="{{ form.mmse or '' }}" required>
+<div class="input-hint">Mini Mental State Examination</div></div>
+<div class="col-md-3"><label class="form-label">eTIV *</label><input class="form-control" type="number" step="0.1" name="etiv" min="500" max="3000" value="{{ form.etiv or '' }}" required>
+<div class="input-hint">Estimated total intracranial volume</div></div>
+<div class="col-md-3"><label class="form-label">nWBV *</label><input class="form-control" type="number" step="0.001" name="nwbv" min="0.4" max="1" value="{{ form.nwbv or '' }}" required>
+<div class="input-hint">Normalized whole brain volume</div></div>
+<div class="col-md-3"><label class="form-label">ASF *</label><input class="form-control" type="number" step="0.001" name="asf" min="0.5" max="2.5" value="{{ form.asf or '' }}" required>
+<div class="input-hint">Atlas scaling factor</div></div>
+<div class="col-md-6"><label class="form-label">Symptoms</label><input class="form-control" name="symptoms" value="{{ form.symptoms or '' }}" placeholder="Forgetfulness, disorientation…"></div>
+<div class="col-12"><label class="form-label">Clinical notes</label><textarea class="form-control" name="notes" rows="3">{{ form.notes or '' }}</textarea></div>
+</div>
+<div class="disclaimer mt-4">
+    <i class="fa-solid fa-shield-halved me-1"></i>
+    AI-assisted prediction generated using the trained Alzheimer’s classification model.
+    For research and educational purposes only; not a medical diagnosis.
+</div><div class="d-flex gap-2 mt-4"><button class="btn btn-brand"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Submit &amp; predict</button>
+<button type="reset" class="btn btn-ghost">Reset</button></div></form>{% endblock %}

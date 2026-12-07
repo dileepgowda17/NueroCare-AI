@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block heading %}Notifications{% endblock %}
+{% block subheading %}All alerts sent to your account.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="card-soft p-4"><div class="d-grid gap-2">
+{% for n in page.items %}<div class="notif-item"><div class="notif-icon"><i class="fa-solid {{ n.icon }}"></i></div>
+<div><div class="small fw-semibold">{{ n.title }}</div><div class="small text-soft">{{ n.message }}</div>
+<div class="text-soft" style="font-size:.72rem">{{ n.created_at|dt }}</div></div></div>
+{% else %}{% include "partials/empty.html" %}{% endfor %}
+</div>{% include "partials/pagination.html" %}</div>{% endblock %}
+{% block scripts %}{% endblock %}

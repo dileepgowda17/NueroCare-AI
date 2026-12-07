@@ -1,0 +1,21 @@
+<aside class="sidebar">
+  <a class="sidebar-brand" href="{{ url_for('main.landing') }}">
+    <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+    <span>{{ APP_NAME }}<br><small class="text-soft fw-normal" style="font-size:.68rem">{{ current_user.role_name|capitalize }} workspace</small></span>
+  </a>
+  <div class="nav-section">Menu</div>
+  {% for item in sidebar_items() %}
+    <a class="side-link {{ 'active' if url_for(item.endpoint) == active_path else '' }}" href="{{ url_for(item.endpoint) }}">
+      <i class="fa-solid {{ item.icon }}"></i>{{ item.label }}
+    </a>
+  {% endfor %}
+  <div class="nav-section">Session</div>
+  <a class="side-link danger" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+  <div class="mt-auto pt-3">
+    <div class="p-3 rounded-4" style="background:var(--surface-2)">
+      <div class="pill pill-info mb-2"><i class="fa-solid fa-robot"></i> Placeholder engine</div>
+      <p class="small text-soft mb-0">AI models plug into <code>prediction_service.py</code> without UI changes.</p>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-backdrop"></div>

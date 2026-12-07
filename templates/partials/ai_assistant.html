@@ -1,0 +1,184 @@
+<!-- NeuroCare AI Assistant -->
+<div id="neurocare-ai-assistant" class="ai-assistant">
+
+    <!-- Floating Button -->
+    <button
+        type="button"
+        id="ai-assistant-toggle"
+        class="ai-assistant-toggle"
+        aria-label="Open NeuroCare AI Assistant"
+        title="NeuroCare AI Assistant"
+    >
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <!-- Chat Window -->
+    <div
+        id="ai-assistant-panel"
+        class="ai-assistant-panel"
+        hidden
+    >
+
+        <!-- Header -->
+        <div class="ai-assistant-header">
+            <div class="ai-assistant-title">
+                <div class="ai-assistant-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div>
+                    <h5>NeuroCare AI</h5>
+                    <span>
+                        <span class="ai-status-dot"></span>
+                        AI Assistant
+                    </span>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="ai-assistant-close"
+                class="ai-assistant-close"
+                aria-label="Close AI Assistant"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Messages -->
+        <div
+            id="ai-assistant-messages"
+            class="ai-assistant-messages"
+        >
+        <!-- Quick Questions -->
+<div id="ai-assistant-quick-questions" class="ai-assistant-quick-questions">
+
+    <div class="ai-quick-title">
+        Quick questions
+    </div>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="What is Alzheimer's disease?"
+    >
+        🧠 What is Alzheimer's disease?
+    </button>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="What should I do before performing an MRI prediction?"
+    >
+        🩻 Before MRI prediction
+    </button>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="How do I upload an MRI?"
+    >
+        📤 How do I upload an MRI?
+    </button>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="What can I do on the Clinical Prediction page?"
+    >
+        🔬 Clinical Prediction
+    </button>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="Where can I see my prediction history?"
+    >
+        📊 Prediction History
+    </button>
+
+    <button
+        type="button"
+        class="ai-quick-question"
+        data-question="How do I generate a report?"
+    >
+        📄 Reports
+    </button>
+
+</div>
+
+            <!-- Initial message -->
+            <div class="ai-message ai-message-bot">
+                <div class="ai-message-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="ai-message-content">
+                    <div class="ai-message-bubble">
+                        Hello! I'm NeuroCare AI Assistant. 👋
+                        <br><br>
+                        I can help you understand the NeuroCare application,
+                        Alzheimer's-related educational topics, MRI screening
+                        concepts, and general questions.
+                        <br><br>
+                        How can I help you?
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Typing Indicator -->
+        <div
+            id="ai-assistant-typing"
+            class="ai-assistant-typing"
+            hidden
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Input -->
+        <div class="ai-assistant-input-area">
+
+            <form id="ai-assistant-form">
+
+                <input
+                    type="hidden"
+                    id="ai-assistant-csrf"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="ai-assistant-input-wrapper">
+
+                    <textarea
+                        id="ai-assistant-input"
+                        rows="1"
+                        maxlength="4000"
+                        placeholder="Ask NeuroCare AI..."
+                        autocomplete="off"
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="ai-assistant-send"
+                        aria-label="Send message"
+                        title="Send message"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </div>
+
+                <div class="ai-assistant-disclaimer">
+                    AI-generated information. Not a medical diagnosis.
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

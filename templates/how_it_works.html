@@ -1,0 +1,23 @@
+{% extends "public.html" %}
+{% block title %}How It Works{% endblock %}
+{% block content %}
+<section class="hero" style="padding:72px 0 84px"><div class="hero-grid"></div>
+<div class="container position-relative"><div class="eyebrow" style="color:#bfe6f0">Workflow</div>
+<h1 class="fw-bold">From intake to prediction in five steps</h1></div></section>
+<section class="section"><div class="container"><div class="row g-4">
+{% for n, title, text in [
+ ('1','Patient registration','The doctor registers the patient with demographics, education years and socio-economic status. A unique patient code is issued.'),
+ ('2','MRI upload','Axial or coronal T1 scans are uploaded as PNG/JPG, validated, renamed and stored outside the static folder.'),
+ ('3','Clinical data entry','MMSE, eTIV, nWBV, ASF, symptoms and notes are captured in a validated professional form.'),
+ ('4','Prediction','The prediction service returns a class, confidence, risk level and per-class probabilities, all persisted to SQLite.'),
+ ('5','Report & analytics','Reports are generated, printed or exported to PDF while dashboards aggregate trends across the unit.')] %}
+<div class="col-lg-6"><div class="card-soft h-100 p-4 d-flex gap-3">
+<div class="step-num flex-shrink-0">{{ n }}</div>
+<div><h5 class="fw-bold">{{ title }}</h5><p class="text-soft small mb-0">{{ text }}</p></div></div></div>
+{% endfor %}
+</div>
+<div class="card-soft p-4 mt-4">
+<span class="pill pill-warning mb-2"><i class="fa-solid fa-robot"></i> Future AI integration</span>
+<h5 class="fw-bold">One file, zero frontend changes</h5>
+<p class="text-soft small mb-0">All inference lives in <code>services/prediction_service.py</code>. Replace the three functions with a CNN (MRI) and Random Forest (clinical) implementation returning the same keys, and the UI plus database continue to work untouched.</p>
+</div></div></section>{% endblock %}

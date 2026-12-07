@@ -1,0 +1,22 @@
+<aside class="sidebar">
+  <a class="sidebar-brand" href="{{ url_for('dashboard.index') }}">
+    <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+    <span>{{ APP_NAME }}<br><small class="fw-normal">{{ current_user.role_name|capitalize }}</small></span>
+  </a>
+  <div class="nav-section">Workspace</div>
+  {% for item in sidebar_items() %}
+    <a class="side-link {{ 'active' if url_for(item.endpoint) == active_path else '' }}" href="{{ url_for(item.endpoint) }}">
+      <i class="fa-solid {{ item.icon }}"></i><span>{{ item.label }}</span>
+    </a>
+  {% endfor %}
+  <div class="nav-section">Account</div>
+  <a class="side-link" href="{{ url_for('auth.profile') }}"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  <a class="side-link danger" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+  <div class="mt-auto pt-3">
+    <div class="p-3" style="border:1px solid rgba(255,255,255,.09);border-radius:8px;background:rgba(255,255,255,.045)">
+      <div class="small fw-bold text-white mb-1"><i class="fa-solid fa-circle-info me-1"></i> Academic project</div>
+      <p class="small mb-0" style="color:#8ea9b7;font-size:.66rem">Prediction outputs are for research and educational demonstration.</p>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-backdrop"></div>

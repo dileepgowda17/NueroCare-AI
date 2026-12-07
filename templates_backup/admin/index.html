@@ -1,0 +1,29 @@
+{% extends "app_base.html" %}
+{% block title %}Admin panel{% endblock %}
+{% block heading %}Admin panel{% endblock %}
+{% block subheading %}System-wide control centre.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+{% for label,key,icon in [('Users','users','fa-users'),('Doctors','doctors','fa-user-doctor'),('Patients','patients','fa-hospital-user'),('Predictions','predictions','fa-wave-square'),('MRI images','mri','fa-brain'),('Clinical records','clinical','fa-notes-medical'),('Feedback','feedback','fa-comment-dots'),('Articles','articles','fa-book-medical')] %}
+<div class="col-6 col-lg-3"><div class="kpi"><div class="d-flex justify-content-between align-items-start">
+<div><div class="kpi-value">{{ counts[key] }}</div><div class="kpi-label">{{ label }}</div></div>
+<div class="kpi-icon bg-grad-brand"><i class="fa-solid {{ icon }}"></i></div></div></div></div>
+{% endfor %}</div>
+<div class="row g-3">
+<div class="col-lg-5"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Quick links</h6>
+<div class="d-grid gap-2">
+<a class="side-link" href="{{ url_for('admin.users') }}"><i class="fa-solid fa-users"></i>Manage users</a>
+<a class="side-link" href="{{ url_for('doctors.list_doctors') }}"><i class="fa-solid fa-user-doctor"></i>Manage doctors</a>
+<a class="side-link" href="{{ url_for('patients.list_patients') }}"><i class="fa-solid fa-hospital-user"></i>Manage patients</a>
+<a class="side-link" href="{{ url_for('admin.clinical_data') }}"><i class="fa-solid fa-notes-medical"></i>Clinical data</a>
+<a class="side-link" href="{{ url_for('mri.upload') }}"><i class="fa-solid fa-brain"></i>MRI uploads</a>
+<a class="side-link" href="{{ url_for('admin.logs') }}"><i class="fa-solid fa-list-check"></i>Activity logs</a>
+<a class="side-link" href="{{ url_for('admin.settings') }}"><i class="fa-solid fa-gear"></i>System settings</a>
+</div></div></div>
+<div class="col-lg-7"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Latest activity</h6>
+<div class="timeline">{% for l in logs %}<div class="timeline-item">
+<div class="small fw-semibold">{{ l.action }}</div><div class="small text-soft">{{ l.detail }}</div>
+<div class="text-soft" style="font-size:.72rem">{{ l.created_at|dt }} · {{ l.ip_address }}</div></div>{% endfor %}</div>
+</div></div></div>{% endblock %}
+{% block scripts %}{% endblock %}

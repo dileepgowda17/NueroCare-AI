@@ -1,0 +1,20 @@
+{% extends "app_base.html" %}
+{% block title %}{{ mode }} article{% endblock %}
+{% block heading %}{{ mode }} article{% endblock %}
+{% block subheading %}Publish knowledge-base content for every role.{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<form method="post" class="form-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row g-3">
+<div class="col-md-8"><label class="form-label">Title *</label><input class="form-control" name="title" value="{{ form.title or '' }}" required minlength="5"></div>
+<div class="col-md-4"><label class="form-label">Category *</label><select class="form-select" name="category" required>
+{% for c in categories %}<option {{ 'selected' if form.category==c }}>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-8"><label class="form-label">Summary</label><input class="form-control" name="summary" value="{{ form.summary or '' }}" maxlength="300"></div>
+<div class="col-md-4"><label class="form-label">Font Awesome icon</label><input class="form-control" name="icon" value="{{ form.icon or 'fa-book-medical' }}"></div>
+<div class="col-12"><label class="form-label">Content *</label><textarea class="form-control" name="content" rows="10" required minlength="30">{{ form.content or '' }}</textarea></div>
+<div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_published" id="pub" {{ 'checked' if form.is_published or not article }}>
+<label class="form-check-label" for="pub">Published</label></div></div></div>
+<div class="d-flex gap-2 mt-4"><button class="btn btn-brand"><i class="fa-solid fa-floppy-disk me-2"></i>Save</button>
+<button type="reset" class="btn btn-ghost">Reset</button>
+<a class="btn btn-ghost ms-auto" href="{{ url_for('education.list_articles') }}">Cancel</a></div></form>{% endblock %}
+{% block scripts %}{% endblock %}

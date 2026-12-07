@@ -1,0 +1,487 @@
+{% extends "app_base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block heading %}Prediction Result{% endblock %}
+
+{% block subheading %}
+{% if prediction.source == 'clinical' %}
+Here is the clinical screening analysis based on the entered biomarkers.
+{% else %}
+Here is the model's analysis of the uploaded MRI scan.
+{% endif %}
+{% endblock %}
+
+{% block actions %}
+{% if prediction.source == 'clinical' %}
+<a class="btn btn-brand" href="{{ url_for('prediction.clinical') }}">
+  <i class="fa-solid fa-plus me-2"></i>New Clinical Prediction
+</a>
+{% else %}
+<a class="btn btn-brand" href="{{ url_for('mri.upload') }}">
+  <i class="fa-solid fa-plus me-2"></i>New MRI Prediction
+</a>
+{% endif %}
+
+<button class="btn btn-ghost" data-print>
+  <i class="fa-solid fa-print me-2"></i>Print
+</button>
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     CLINICAL PREDICTION
+     ========================================================= -->
+{% if prediction.source == 'clinical' %}
+
+<div class="row g-3">
+
+  <div class="col-lg-8">
+    <div class="card-soft p-0 overflow-hidden">
+
+      <div class="p-4 d-flex justify-content-between align-items-center"
+           style="background:var(--red-soft);border-bottom:1px solid var(--line)">
+
+        <div>
+          <div class="small fw-bold text-soft">
+            Clinical Screening Result
+          </div>
+
+          <h3 class="mb-0" style="color:var(--red)">
+            {{ prediction.result_label }}
+          </h3>
+        </div>
+
+        <div class="text-end">
+          <div class="small text-soft">Confidence</div>
+          <div class="h3 mb-0">
+            {{ prediction.confidence }}%
+          </div>
+        </div>
+
+      </div>
+
+      <div class="p-4">
+
+        <p class="small text-soft mb-4">
+          {{ prediction.recommendation }}
+        </p>
+
+        <h6 class="fw-bold mb-3">
+          Class Probabilities
+        </h6>
+
+        {% for label, value in prediction.probability_map.items() %}
+
+        <div class="prob-row">
+
+          <span>{{ label }}</span>
+
+          <span class="prob-bar">
+            <i style="
+              width:{{ value }}%;
+              background:
+              {% if loop.index == 1 %}
+                #20a464
+              {% elif loop.index == 2 %}
+                #1e73d0
+              {% elif loop.index == 3 %}
+                #f2a51a
+              {% else %}
+                #e65050
+              {% endif %}
+            "></i>
+          </span>
+
+          <strong>{{ value }}%</strong>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="disclaimer mt-4">
+          <i class="fa-solid fa-circle-info me-1"></i>
+          <strong>Disclaimer:</strong>
+          This clinical screening prediction is for research and
+          educational purposes only. It is not a medical diagnosis.
+          Please consult a qualified medical professional for diagnosis
+          and treatment decisions.
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Clinical Inputs -->
+  <div class="col-lg-4">
+
+    <div class="card-soft p-4 h-100">
+
+      <h6 class="fw-bold mb-3">
+        <i class="fa-solid fa-vial me-2"></i>
+        Clinical Inputs
+      </h6>
+
+      {% if prediction.clinical_data %}
+
+      <table class="table">
+
+        <tbody>
+
+          <tr>
+            <td class="text-soft">MMSE</td>
+            <td class="fw-semibold">
+              {{ prediction.clinical_data.mmse }}
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">eTIV</td>
+            <td class="fw-semibold">
+              {{ prediction.clinical_data.etiv }}
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">nWBV</td>
+            <td class="fw-semibold">
+              {{ prediction.clinical_data.nwbv }}
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">ASF</td>
+            <td class="fw-semibold">
+              {{ prediction.clinical_data.asf }}
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      {% else %}
+
+      <p class="small text-soft mb-0">
+        No clinical biomarker inputs were stored for this prediction.
+      </p>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MRI PREDICTION
+     ========================================================= -->
+{% else %}
+
+<div class="row g-3">
+
+  <!-- MRI Image -->
+  <div class="col-lg-4">
+
+    <div class="card-soft p-4 h-100">
+
+      <h6 class="fw-bold mb-3">
+        Uploaded MRI Image
+      </h6>
+
+      {% if prediction.mri_image %}
+
+      <img
+        class="w-100 rounded-3"
+        style="aspect-ratio:1;object-fit:cover;background:#05080a"
+        src="{{ url_for('mri.serve_file', filename=prediction.mri_image.filename) }}"
+        alt="Uploaded MRI scan">
+
+      {% else %}
+
+      <img
+        class="w-100 rounded-3"
+        style="aspect-ratio:1;object-fit:cover;background:#05080a"
+        src="{{ url_for('static', filename='images/mri-placeholder.svg') }}"
+        alt="MRI scan preview">
+
+      {% endif %}
+
+      <div class="small text-soft mt-3">
+        {{ prediction.patient.full_name }}
+        ·
+        {{ prediction.created_at|dt }}
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MRI Result -->
+  <div class="col-lg-8">
+
+    <div class="card-soft p-0 overflow-hidden">
+
+      <div class="p-4 d-flex justify-content-between align-items-center"
+           style="background:var(--red-soft);border-bottom:1px solid var(--line)">
+
+        <div>
+
+          <div class="small fw-bold text-soft">
+            MRI Predicted Class
+          </div>
+
+          <h3 class="mb-0" style="color:var(--red)">
+            {{ prediction.result_label }}
+          </h3>
+
+        </div>
+
+        <div class="text-end">
+
+          <div class="small text-soft">
+            Confidence
+          </div>
+
+          <div class="h3 mb-0">
+            {{ prediction.confidence }}%
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="p-4">
+
+        <p class="small text-soft mb-4">
+          {{ prediction.recommendation }}
+        </p>
+
+        <h6 class="fw-bold mb-3">
+          Class Probabilities
+        </h6>
+
+        {% for label, value in prediction.probability_map.items() %}
+
+        <div class="prob-row">
+
+          <span>{{ label }}</span>
+
+          <span class="prob-bar">
+
+            <i style="
+              width:{{ value }}%;
+              background:
+              {% if loop.index == 1 %}
+                #20a464
+              {% elif loop.index == 2 %}
+                #1e73d0
+              {% elif loop.index == 3 %}
+                #f2a51a
+              {% else %}
+                #e65050
+              {% endif %}
+            "></i>
+
+          </span>
+
+          <strong>{{ value }}%</strong>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="disclaimer mt-4">
+
+          <i class="fa-solid fa-circle-info me-1"></i>
+
+          <strong>Disclaimer:</strong>
+          This MRI prediction is for research and educational purposes
+          only. It is not a medical diagnosis. Please consult a qualified
+          medical professional for diagnosis and treatment decisions.
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     PATIENT / PREDICTION DETAILS
+     ========================================================= -->
+
+<div class="row g-3 mt-1">
+
+  <div class="col-lg-6">
+
+    <div class="card-soft p-4 h-100">
+
+      <h6 class="fw-bold mb-3">
+        {% if prediction.source == 'clinical' %}
+        Patient & Clinical Details
+        {% else %}
+        Patient & Scan Details
+        {% endif %}
+      </h6>
+
+      <table class="table">
+
+        <tbody>
+
+          <tr>
+            <td class="text-soft">Patient</td>
+            <td class="fw-semibold">
+              {{ prediction.patient.full_name }}
+              ({{ prediction.patient.code }})
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">Doctor</td>
+            <td>
+              {{ prediction.doctor.name if prediction.doctor else '—' }}
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">Source</td>
+            <td>
+              {{ prediction.source }}
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">Model version</td>
+            <td>
+              {{ prediction.model_version }}
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  {% if prediction.source != 'clinical' %}
+
+  <div class="col-lg-6">
+
+    <div class="card-soft p-4 h-100">
+
+      <h6 class="fw-bold mb-3">
+        Clinical Inputs
+      </h6>
+
+      {% if prediction.clinical_data %}
+
+      <table class="table">
+
+        <tbody>
+
+          <tr>
+            <td class="text-soft">MMSE</td>
+            <td>{{ prediction.clinical_data.mmse }}</td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">eTIV</td>
+            <td>{{ prediction.clinical_data.etiv }}</td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">nWBV</td>
+            <td>{{ prediction.clinical_data.nwbv }}</td>
+          </tr>
+
+          <tr>
+            <td class="text-soft">ASF</td>
+            <td>{{ prediction.clinical_data.asf }}</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      {% else %}
+
+      <p class="small text-soft mb-0">
+        No clinical biomarker inputs were stored for this prediction.
+      </p>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+const el = document.getElementById('probChart');
+
+if (el) {
+
+  buildChart('probChart', {
+    type: 'bar',
+
+    data: {
+      labels: {{ prediction.probability_map.keys()|list|tojson }},
+
+      datasets: [{
+        data: {{ prediction.probability_map.values()|list|tojson }},
+        backgroundColor: [
+          '#20a464',
+          '#1e73d0',
+          '#f2a51a',
+          '#e65050'
+        ],
+        borderRadius: 5
+      }]
+    },
+
+    options: {
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100
+        }
+      }
+    }
+
+  });
+
+}
+
+</script>
+
+{% endblock %}

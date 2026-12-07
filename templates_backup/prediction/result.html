@@ -1,0 +1,57 @@
+{% extends "app_base.html" %}
+{% block title %}Prediction result{% endblock %}
+{% block heading %}Prediction result{% endblock %}
+{% block subheading %}{{ prediction.patient.full_name }} · {{ prediction.created_at|dt }}{% endblock %}
+{% block actions %}<button class="btn btn-ghost" data-print><i class="fa-solid fa-print me-2"></i>Print</button>
+<a class="btn btn-brand" href="{{ url_for('reports.list_reports') }}"><i class="fa-solid fa-file-medical me-2"></i>Generate report</a>{% endblock %}
+{% block content %}
+<div class="result-hero mb-3">
+<div class="row align-items-center g-4 position-relative" style="z-index:2">
+<div class="col-md-4 text-center"><div class="gauge mx-auto" style="--pct: {{ prediction.confidence }}%"><span>{{ prediction.confidence }}%</span></div>
+<div class="small opacity-75 mt-2">Model confidence</div></div>
+<div class="col-md-8">
+<div class="eyebrow" style="color:#bfe6f0">{{ prediction.source|capitalize }} prediction · {{ prediction.model_version }}</div>
+<h2 class="fw-bold">{{ prediction.result_label }}</h2>
+<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Risk level: {{ prediction.risk_level }}</span>
+<p class="opacity-90 mt-3 mb-0">{{ prediction.recommendation }}</p></div></div></div>
+<div class="row g-3">
+<div class="col-lg-6"><div class="card-soft p-4 h-100"><h6 class="fw-bold mb-3">Class probabilities</h6>
+{% for label, value in prediction.probability_map.items() %}
+<div class="prob-row"><span style="width:140px">{{ label }}</span>
+<span class="prob-bar"><i style="width: {{ value }}%"></i></span><strong>{{ value }}%</strong></div>
+{% endfor %}
+<canvas id="probChart" height="150" class="mt-3"></canvas></div></div>
+<div class="col-lg-6"><div class="card-soft p-4 h-100"><h6 class="fw-bold mb-3">Input summary</h6>
+<div class="table-responsive"><table class="table"><tbody>
+<tr><td>Patient</td><td class="fw-semibold">{{ prediction.patient.full_name }} ({{ prediction.patient.code }})</td></tr>
+<tr><td>Doctor</td><td>{{ prediction.doctor.name if prediction.doctor else '—' }}</td></tr>
+{% if prediction.clinical_data %}
+<tr><td>MMSE</td><td>{{ prediction.clinical_data.mmse }}</td></tr>
+<tr><td>eTIV</td><td>{{ prediction.clinical_data.etiv }}</td></tr>
+<tr><td>nWBV</td><td>{{ prediction.clinical_data.nwbv }}</td></tr>
+<tr><td>ASF</td><td>{{ prediction.clinical_data.asf }}</td></tr>
+<tr><td>Symptoms</td><td>{{ prediction.clinical_data.symptoms or '—' }}</td></tr>
+{% endif %}
+<tr><td>Source</td><td>{{ prediction.source }}</td></tr></tbody></table></div>
+<div class="disclaimer mt-2"><strong>Disclaimer:</strong> academic demonstration output. Not for clinical diagnosis.</div>
+</div></div>
+{% if model_info and model_info.test_metrics %}
+<div class="col-12"><div class="card-soft p-4"><h6 class="fw-bold mb-3">Trained model performance (held-out TEST split)</h6>
+<div class="table-responsive"><table class="table mb-2"><tbody>
+<tr><td>Backbone / input size</td><td class="fw-semibold">{{ model_info.backbone|default('CNN') }} · {{ model_info.img_size|default('—') }}px</td></tr>
+<tr><td>Accuracy</td><td>{{ '%.4f'|format(model_info.test_metrics.accuracy) }}</td></tr>
+<tr><td>Precision (macro)</td><td>{{ '%.4f'|format(model_info.test_metrics.precision_macro) }}</td></tr>
+<tr><td>Recall (macro)</td><td>{{ '%.4f'|format(model_info.test_metrics.recall_macro) }}</td></tr>
+<tr><td>F1 (macro)</td><td>{{ '%.4f'|format(model_info.test_metrics.f1_macro) }}</td></tr>
+{% if model_info.test_metrics.roc_auc_macro_ovr %}<tr><td>ROC-AUC (macro OvR)</td><td>{{ '%.4f'|format(model_info.test_metrics.roc_auc_macro_ovr) }}</td></tr>{% endif %}
+<tr><td>Test images</td><td>{{ model_info.test_metrics.n_samples }}</td></tr>
+</tbody></table></div>
+<div class="small text-muted">Real metrics computed by <code>python -m ml.evaluate</code> on images never seen during training.</div>
+</div></div>
+{% endif %}
+</div>{% endblock %}
+{% block scripts %}<script>
+const P = {{ prediction.probability_map|tojson }};
+buildChart('probChart',{type:'bar',data:{labels:Object.keys(P),datasets:[{data:Object.values(P),backgroundColor:chartTheme().palette,borderRadius:8}]},
+options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:chartTheme().grid}},x:{grid:{display:false}}}}});
+</script>{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  <div class="auth-visual">
+    <div><a class="d-flex align-items-center gap-2 text-white" href="{{ url_for('main.landing') }}">
+      <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+      <span class="font-head fw-bold fs-5">{{ APP_NAME }}</span></a></div>
+    <div class="position-relative" style="z-index:2">
+      <h2 class="fw-bold">{{ APP_TAGLINE }}</h2>
+      <p class="opacity-75 mb-4">Secure, role-based clinical workspace for early Alzheimer's screening.</p>
+      <div class="auth-feature"><i class="fa-solid fa-lock"></i><div><div class="fw-semibold">Hashed credentials</div><div class="small opacity-75">Werkzeug password hashing & CSRF protected forms.</div></div></div>
+      <div class="auth-feature"><i class="fa-solid fa-chart-line"></i><div><div class="fw-semibold">Live analytics</div><div class="small opacity-75">Chart.js dashboards for every role.</div></div></div>
+      <div class="auth-feature"><i class="fa-solid fa-robot"></i><div><div class="fw-semibold">AI-ready</div><div class="small opacity-75">Placeholder engine swaps to CNN + Random Forest.</div></div></div>
+    </div>
+    <div class="small opacity-75">© 2026 {{ APP_NAME }} · MCA Final Year Project</div>
+  </div>
+  <div class="auth-form-side"><div class="auth-card fade-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a class="d-flex align-items-center gap-2" href="{{ url_for('main.landing') }}"><span class="brand-mark"><i class="fa-solid fa-brain"></i></span></a>
+      <button class="icon-btn" data-theme-toggle type="button"><i data-theme-icon class="fa-solid fa-moon"></i></button>
+    </div>
+    <h1 class="h3 fw-bold">Welcome back</h1>
+    <p class="text-soft small">Sign in to your NeuroCare workspace.</p>
+    <div class="form-card mt-3"><form method="post" data-loading>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="form-label">Email address</label>
+<input class="form-control mb-3" type="email" name="email" placeholder="you@hospital.com" required>
+<label class="form-label">Password</label>
+<input class="form-control" type="password" name="password" placeholder="••••••••" required>
+<div class="d-flex justify-content-between align-items-center my-3">
+  <div class="form-check"><input class="form-check-input" type="checkbox" id="rm"><label class="form-check-label small" for="rm">Remember me</label></div>
+  <a class="small fw-semibold text-brand" href="{{ url_for('auth.forgot_password') }}">Forgot password?</a>
+</div>
+<button class="btn btn-brand w-100"><i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Sign in</button>
+<p class="text-center small text-soft mt-3 mb-0">New patient? <a class="fw-semibold text-brand" href="{{ url_for('auth.register') }}">Create an account</a></p>
+</form></div>
+    <div class="mt-3">
+<div class="small fw-semibold mb-2 text-soft">Demo accounts (click to fill)</div>
+<div class="row g-2">
+<div class="col-md-4"><div class="demo-chip" data-fill-demo="admin@neurocare.com|admin123"><i class="fa-solid fa-shield-halved me-1"></i> Admin</div></div>
+<div class="col-md-4"><div class="demo-chip" data-fill-demo="rohit@neurocare.com|doctor123"><i class="fa-solid fa-user-doctor me-1"></i> Doctor</div></div>
+<div class="col-md-4"><div class="demo-chip" data-fill-demo="patient@neurocare.com|patient123"><i class="fa-solid fa-hospital-user me-1"></i> Patient</div></div>
+</div></div>
+  </div></div>
+</div>
+{% endblock %}
